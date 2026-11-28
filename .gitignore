@@ -1,0 +1,9 @@
+config.ini
+*.mp3
+*.wav
+*.sln
+__pycache__/
+*.pyc
+.env
+.venv/
+*.log
