@@ -4,13 +4,20 @@ import os
 from ivr.tracking import spell_digits
 
 FIXED_PROMPTS = {
-    "welcome": "مشتری گرامی، لطفاً بعد از شنیدن صدای بوق، سفارش خود را توضیح دهید "
+    "menu": "برای ثبت سفارش عدد یک و برای صحبت با اپراتور عدد صفر را بگیرید.",
+    "welcome":"مشتری گرامی، لطفاً بعد از شنیدن صدای بوق، سفارش خود را توضیح دهید "
                "و در پایان کلید مربع را بزنید.",
     "please_wait": "لطفاً منتظر بمانید.",
     "unclear": "درخواست شما واضح نبود. لطفاً دوباره توضیح دهید.",
     "error": "متأسفانه خطایی رخ داد. لطفاً چند دقیقه دیگر دوباره تماس بگیرید.",
     "transfer": "در حال انتقال شما به اپراتور.",
+    # Fallback used when the personalised confirmation cannot be generated:
+    "registered": "سفارش شما در سیستم ثبت گردید. کد رهگیری شما:",
+    "repeat": "تکرار می‌کنم:",
 }
+for _digit in range(10):
+    FIXED_PROMPTS["digit_%d" % _digit] = spell_digits(str(_digit))
+del _digit
 
 
 def confirmation_text(title, code):

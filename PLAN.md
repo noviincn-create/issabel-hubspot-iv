@@ -24,7 +24,7 @@ Dialplan → Python AGI → { GapGPT STT, GapGPT LLM, HubSpot API (https://api2.
 - [x] **M3** STT + LLM analysis (JSON: clear?, title, summary, items, amount), unclear-request handling, tests
 - [x] **M4** TTS client + fixed prompts (8 kHz mono wav) + dynamic confirmation sentence
 - [x] **M5** Tracking code (6 digits, stored on the Deal) read aloud digit by digit, twice — no SMS
-- [ ] **M6** AGI orchestration + Dialplan (`extensions_custom.conf`)
+- [x] **M6** AGI orchestration (menu, record, STT, analysis, Deal, read code) + Dialplan (`asterisk/extensions_custom.conf`)
 - [ ] **M7** Installer for Issabel 5.5, call test, logging, operator fallback
 
 ## Runtime
