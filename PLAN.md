@@ -25,7 +25,7 @@ Dialplan → Python AGI → { GapGPT STT, GapGPT LLM, HubSpot API (https://api2.
 - [x] **M4** TTS client + fixed prompts (8 kHz mono wav) + dynamic confirmation sentence
 - [x] **M5** Tracking code (6 digits, stored on the Deal) read aloud digit by digit, twice — no SMS
 - [x] **M6** AGI orchestration (menu, record, STT, analysis, Deal, read code) + Dialplan (`asterisk/extensions_custom.conf`)
-- [ ] **M7** Installer for Issabel 5.5, call test, logging, operator fallback
+- [x] **M7** Installer (`install.sh`, idempotent), `tools/list_pipelines.py`, end-to-end test, install guide + test-call checklist (`docs/INSTALL.md`)
 
 ## Runtime
 Target: Python 3.6 (Issabel 5.5), standard library only.
