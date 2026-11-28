@@ -1,7 +1,7 @@
 # Issabel HubSpot IVR — Plan & Milestones
 
 Smart voice-ordering IVR for Issabel 5.5 (Asterisk 18). The customer presses 1, speaks their order,
-the order is analysed by `gpt-6-luna`, a Deal is created in HubSpot, a tracking code is sent by SMS
+the order is analysed by `gpt-6-luna`, a Deal is created in HubSpot, a tracking code is read back to the customer
 and the result is read back to the customer.
 
 ## Customer flow (kept deliberately simple)
@@ -12,18 +12,18 @@ and the result is read back to the customer.
 5. STT (`gapgpt/whisper-1`) → analysis (`gpt-6-luna`, JSON output).
 6. **Request unclear** → the customer hears only a short "request not clear, please explain again" prompt
    (one retry, then transfer to operator).
-7. **Request clear** → HubSpot Deal created → tracking code SMS → TTS:
-   "سفارش شما با عنوان … در سیستم ثبت گردید. کد رهگیری برای شما از طریق پیامک ارسال می‌گردد."
+7. **Request clear** → HubSpot Deal created → tracking code generated → TTS:
+   "سفارش شما با عنوان … در سیستم ثبت گردید. کد رهگیری شما: … تکرار می‌کنم: …" (code read digit by digit, twice)
 
 ## Architecture
-Dialplan → Python AGI → { GapGPT STT, GapGPT LLM, HubSpot API (https://api2.novincn.ir, Cloudflare), SMS, GapGPT TTS } → playback
+Dialplan → Python AGI → { GapGPT STT, GapGPT LLM, HubSpot API (https://api2.novincn.ir, Cloudflare), GapGPT TTS } → playback
 
 ## Milestones
 - [x] **M1** Repo skeleton, README, config template, flow docs
 - [x] **M2** HubSpot client (create Deal via `POST /crm/objects/2026-09/0-3`), retry/timeout, tests
 - [x] **M3** STT + LLM analysis (JSON: clear?, title, summary, items, amount), unclear-request handling, tests
 - [x] **M4** TTS client + fixed prompts (8 kHz mono wav) + dynamic confirmation sentence
-- [x] **M5** SMS tracking code (sms.ir, free-text or template mode; endpoints unverified against live API — run tools/test_sms.py)
+- [x] **M5** Tracking code (6 digits, stored on the Deal) read aloud digit by digit, twice — no SMS
 - [ ] **M6** AGI orchestration + Dialplan (`extensions_custom.conf`)
 - [ ] **M7** Installer for Issabel 5.5, call test, logging, operator fallback
 

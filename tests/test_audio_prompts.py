@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 
 from ivr import audio
-from ivr.prompts import FIXED_PROMPTS, confirmation_text, generate_fixed_prompts
+from ivr.prompts import FIXED_PROMPTS, generate_fixed_prompts
 
 
 class AudioTests(unittest.TestCase):
@@ -28,11 +28,6 @@ class AudioTests(unittest.TestCase):
 
 
 class PromptTests(unittest.TestCase):
-    def test_confirmation_contains_title_and_sms_notice(self):
-        t = confirmation_text("  دو  پیتزا ")
-        self.assertIn("با عنوان دو پیتزا در سیستم ثبت گردید", t)
-        self.assertIn("پیامک", t)
-
     def test_generate_fixed_prompts_writes_every_prompt(self):
         class FakeTTS:
             def __init__(self):
