@@ -23,9 +23,12 @@ Dialplan → Python AGI → { GapGPT STT, GapGPT LLM, HubSpot API (https://api2.
 - [x] **M2** HubSpot client (create Deal via `POST /crm/objects/2026-09/0-3`), retry/timeout, tests
 - [x] **M3** STT + LLM analysis (JSON: clear?, title, summary, items, amount), unclear-request handling, tests
 - [x] **M4** TTS client + fixed prompts (8 kHz mono wav) + dynamic confirmation sentence
-- [ ] **M5** SMS tracking code (sms.ir) 
+- [x] **M5** SMS tracking code (sms.ir, free-text or template mode; endpoints unverified against live API — run tools/test_sms.py)
 - [ ] **M6** AGI orchestration + Dialplan (`extensions_custom.conf`)
 - [ ] **M7** Installer for Issabel 5.5, call test, logging, operator fallback
+
+## Runtime
+Target: Python 3.6 (Issabel 5.5), standard library only.
 
 ## Security
 - No API keys in code or git. Secrets live only in `/etc/issabel-hubspot-ivr/config.ini` (chmod 600).
